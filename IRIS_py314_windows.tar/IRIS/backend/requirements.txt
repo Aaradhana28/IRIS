@@ -1,0 +1,46 @@
+# IRIS backend dependencies — verified for Python 3.14 on Windows 11 (CPU execution).
+#
+# Every pin below was checked against PyPI's published wheel metadata for a
+# win_amd64 + cp314 build before being chosen, and cross-checked for
+# mutually-compatible declared dependency ranges (torch<->torchvision is an
+# EXACT pair — torchvision 0.27.1 hard-pins torch==2.12.1 internally, so do
+# not bump one without the other).
+#
+# NOTE: torchvision's own PyPI metadata excludes the single patch release
+# Python 3.14.1 specifically (`Requires-Python: !=3.14.1,>=3.10`). If you
+# have exactly Python 3.14.1 installed, upgrade/downgrade to 3.14.0 or
+# 3.14.2+ — any other 3.14.x patch is fine.
+#
+# NOTE on OpenCV: we intentionally use `opencv-python` (not
+# `opencv-python-headless`) because `ultralytics` hard-depends on the GUI
+# variant by package name; installing both side-by-side causes the two
+# packages to clobber each other's `cv2/` files on disk, a well-known and
+# confusing source of import errors. There is no GUI usage in this codebase
+# either way (everything runs headless under Flask).
+
+Flask==3.1.3
+flask-cors==6.0.5
+Werkzeug==3.1.8
+python-dotenv==1.2.2
+
+torch==2.12.1
+torchvision==0.27.1
+
+opencv-python==4.13.0.92
+numpy==2.5.0
+scipy==1.18.0
+Pillow==12.2.0
+scikit-image==0.26.0
+
+lpips==0.1.4
+ultralytics==8.4.83
+onnx==1.22.0
+onnxruntime==1.27.0
+
+tensorboard==2.21.0
+
+# gunicorn is used only by backend/Dockerfile's production CMD (Linux
+# container). It installs fine on Windows via pip but cannot actually run
+# there (no fork()) — for local Windows development, run `python run.py`
+# instead, which uses Flask's built-in server.
+gunicorn==26.0.0
